@@ -1,0 +1,15 @@
+# Tools to run the checks of lint.yml locally: `mise install`, then
+# `mise run lint`. actionlint and Bats are the versions lint.yml installs.
+
+[tools]
+actionlint = "1.7.12"
+shellcheck = "0.11.0"
+bats = "1.13.0"
+
+[tasks.lint]
+description = "Run actionlint, shellcheck on the scripts and test helpers, and the Bats tests"
+run = '''
+actionlint &&
+shellcheck --external-sources $(git ls-files "*.sh" "*.bash" "tests/stubs/*") &&
+bats tests
+'''

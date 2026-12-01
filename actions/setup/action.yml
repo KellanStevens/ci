@@ -13,8 +13,9 @@ inputs:
 runs:
   using: composite
   steps:
-    # The flake supplies Bun and Node for local development. CI reads the same
-    # versions from these files, and the dev shell warns when they differ.
+    # These files are the single source of the Bun and Node versions. Local
+    # tooling (mise, in a site's mise.toml) reads the same files, so local
+    # development and CI do not drift.
     - name: Install Bun
       uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       with:
