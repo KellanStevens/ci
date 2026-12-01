@@ -56,11 +56,12 @@ site apply.
 ## Development
 
 `lint.yml` runs [actionlint](https://github.com/rhysd/actionlint) on the
-workflows, and shellcheck on the scripts of the actions. To run them locally:
+workflows, and shellcheck on the scripts of the actions. To run them locally,
+with the versions in `mise.toml` ([mise](https://mise.jdx.dev)):
 
 ```sh
-nix shell nixpkgs#actionlint nixpkgs#shellcheck -c sh -c \
-  'actionlint && shellcheck --external-sources $(git ls-files "*.sh")'
+mise install
+mise run lint
 ```
 
 ## Actions
