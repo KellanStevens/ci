@@ -1,0 +1,10 @@
+# Tools to run the checks of lint.yml locally: `mise install`, then
+# `mise run lint`. actionlint is the version lint.yml installs.
+
+[tools]
+actionlint = "1.7.12"
+shellcheck = "0.11.0"
+
+[tasks.lint]
+description = "Run actionlint on the workflows and shellcheck on the scripts"
+run = 'actionlint && shellcheck --external-sources $(git ls-files "*.sh")'
