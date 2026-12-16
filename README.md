@@ -29,6 +29,14 @@ reusable workflow checks out this repository at its own commit
 (`job.workflow_sha`) to run the actions, so a workflow and the actions it uses
 always come from the same commit.
 
+## npm projects
+
+After checkout, call `KellanStevens/ci/actions/setup-npm@<sha>` to select
+Node from the root `.nvmrc` and install dependencies with `npm ci`. The action
+caches npm downloads using the root `package-lock.json`. It leaves auditing
+to the caller. For a separate `npm audit` job, set `install: "false"` to
+skip the install and cache.
+
 ## Wrangler
 
 A site must list `wrangler` in its `package.json`, so that `bun.lock` pins it.

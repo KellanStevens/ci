@@ -1,0 +1,23 @@
+name: Set up npm
+description: Use the project's Node version and cache npm downloads by lockfile.
+
+inputs:
+  install:
+    description: Run npm ci. Set to false for lockfile-only checks.
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: .nvmrc
+        cache: ${{ inputs.install == 'true' && 'npm' || '' }}
+        package-manager-cache: false
+        cache-dependency-path: package-lock.json
+
+    - name: Install locked dependencies
+      if: inputs.install == 'true'
+      shell: bash
+      run: npm ci --no-audit --no-fund

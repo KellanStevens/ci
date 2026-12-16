@@ -123,3 +123,29 @@ jobs:
             echo "::error::check-access accepted a bad team name."
             exit 1
           fi
+
+  npm:
+    name: npm setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Create a minimal npm project
+        run: |
+          echo '26.15.0' > .nvmrc
+          echo '{"name":"fixture","version":"1.0.0","scripts":{"postinstall":"touch installed"}}' > package.json
+          echo '{"name":"fixture","version":"1.0.0","lockfileVersion":3,"packages":{"":{"name":"fixture","version":"1.0.0","hasInstallScript":true}}}' > package-lock.json
+
+      - uses: ./actions/setup-npm
+        with:
+          install: "false"
+      - run: test ! -f installed
+      - uses: ./actions/setup-npm
+      - name: Verify the selected runtime and install
+        run: |
+          test "$(node -v)" = "v$(cat .nvmrc)"
+          test -f installed
